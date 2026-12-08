@@ -416,5 +416,11 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     };
     run().catch(handleError);
   </script>
+  <script>
+    const minLoadTime = new Promise(resolve => setTimeout(resolve, 2000));
+    const pageLoaded = new Promise(resolve => {window.addEventListener("load", resolve); // Waits for images/styles too});
+    // Hides the loader only when BOTH the timer and page load are done
+    Promise.all([minLoadTime, pageLoaded]).then(() => {document.getElementById("loader").classList.add("hidden");});
+  </script>
 </body>
 </html>
